@@ -38,6 +38,8 @@ void mqttLink::connectMqtt() {
   }
 
   if (!mqttConnected()) {
+    //设置心跳频率
+    mqttClient.setKeepAlive(MQTT_KEEPALIVE);
     bool ifConnected = mqttClient.connect(MQTT_CLIENT_ID);
     if (ifConnected) {
       mqttClient.publish(MQTT_TOPIC_CMD, "A new connection is established.");
@@ -48,7 +50,7 @@ void mqttLink::connectMqtt() {
 }
 
 // mqtt publish回传原始数据
-bool mqttLink::publish(char* topic, const char* payload) {
+bool mqttLink::publish(const char* topic, const char* payload) {
   if (!mqttConnected()) {
     return false;
   }

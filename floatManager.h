@@ -10,6 +10,8 @@
 #include "mqttLink.h"
 #include "taskExecuter.h"
 #include "dataRecorder.h"
+#include "timeManager.h"
+#include "pidController.h"
 
 class floatManager {
   public:
@@ -23,16 +25,19 @@ class floatManager {
       UPLOADING
     };
 
-    floatManager(mqttLink &mq, taskExecuter &exe): mqtt(mq), executer(exe) {};
+    floatManager(mqttLink &mq, taskExecuter &exe, dataRecorder &rec, PIDController &p): mqtt(mq), executer(exe), recorder(rec), pid(p) {};
     void init();
     void handleCurrentState();
     void run();
     void handleCmd();
 
   private:
+    bool isFirstTask = true;
     mqttLink &mqtt;
     taskExecuter &executer;
-
+    dataRecorder &recorder;
+    PIDController &pid;
+    timeManager recorderTimer;
     state currentState;
 };
 
